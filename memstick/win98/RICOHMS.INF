@@ -1,0 +1,47 @@
+; RICOHMS.INF - Ricoh R5C592 Memory Stick reader for Windows 98 SE (Sony VAIO).
+; RICOHMS.MPD is an NT-style SCSI miniport that Windows 98's IOS loads
+; through SCSIPORT. Reads Memory Stick, MS Duo, MS PRO and MS PRO Duo cards;
+; the slot appears as a write-protected removable disk.
+;
+; Unofficial. Not made or supported by Ricoh or Sony.
+
+[Version]
+Signature="$CHICAGO$"
+Class=SCSIAdapter
+ClassGUID={4D36E97B-E325-11CE-BFC1-08002BE10318}
+Provider=%Provider%
+DriverVer=12/01/2026,1.0.0.0
+
+[DestinationDirs]
+DefaultDestDir=12          ; SYSTEM\IOSUBSYS
+
+[SourceDisksNames]
+1=%DiskName%,,
+
+[SourceDisksFiles]
+RICOHMS.MPD=1
+
+[Manufacturer]
+%Ricoh%=Ricoh
+
+[Ricoh]
+%R5C592.DeviceDesc%=RicohMS, PCI\VEN_1180&DEV_0592
+
+[RicohMS]
+CopyFiles=RicohMS.CopyFiles
+AddReg=RicohMS.AddReg
+
+[RicohMS.CopyFiles]
+RICOHMS.MPD
+
+[RicohMS.AddReg]
+HKR,,DevLoader,,*IOS
+HKR,,PortDriver,,RICOHMS.MPD
+HKR,,MiniPortDriver,,RICOHMS.MPD
+HKR,,DontLoadIfConflict,,"Y"
+
+[Strings]
+Provider="VAIO98 (unofficial)"
+Ricoh="Ricoh"
+DiskName="Ricoh Memory Stick driver disk"
+R5C592.DeviceDesc="Ricoh R5C592 Memory Stick Reader"

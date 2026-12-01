@@ -1,0 +1,50 @@
+; RICOHSD.INF - Ricoh R5C822 SD/SDHC card reader for Windows 98 SE
+;
+; Installs RICOHSD.MPD, a polled SCSI miniport. The SD slot appears as a
+; removable disk (its own drive letter). SD and SDHC cards up to 32 GB,
+; FAT12/16/32. SDXC (exFAT), MMC and Memory Stick are not supported.
+;
+; Unofficial driver. Not made or supported by Ricoh or Sony.
+
+[Version]
+Signature="$CHICAGO$"
+Class=SCSIAdapter
+ClassGUID={4D36E97B-E325-11CE-BFC1-08002BE10318}
+Provider=%Provider%
+DriverVer=12/01/2026,1.0.0.0
+
+[DestinationDirs]
+DefaultDestDir=12          ; SYSTEM\IOSUBSYS
+
+[SourceDisksNames]
+1=%DiskName%,,
+
+[SourceDisksFiles]
+RICOHSD.MPD=1
+
+[Manufacturer]
+%Ricoh%=Ricoh
+
+[Ricoh]
+%R5C822.DeviceDesc%=RicohSD, PCI\VEN_1180&DEV_0822
+
+[RicohSD]
+CopyFiles=RicohSD.CopyFiles
+AddReg=RicohSD.AddReg
+
+[RicohSD.CopyFiles]
+RICOHSD.MPD
+
+[RicohSD.AddReg]
+HKR,,DevLoader,,*IOS
+HKR,,PortDriver,,RICOHSD.MPD
+HKR,,MiniPortDriver,,RICOHSD.MPD
+HKR,,DontLoadIfConflict,,"Y"
+; no DontLoadIfConflict: the driver is polled and needs no IRQ, and the
+; BIOS assigns this function none
+
+[Strings]
+Provider="VAIO98 (unofficial)"
+Ricoh="Ricoh"
+DiskName="Ricoh SD driver disk"
+R5C822.DeviceDesc="Ricoh R5C822 SD Card Reader"
