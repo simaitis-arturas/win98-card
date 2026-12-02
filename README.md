@@ -71,7 +71,7 @@ code is in here.
 
 ## What is not here
 
-`VAIOSETUP.EXE`, which installs these on a VAIO, is in the
+`SETUP.EXE`, which installs these on the computer, is in the
 [win98-pc](https://github.com/simaitis-arturas/win98-pc) repository, which keeps both drivers built from here
 (`machines/<model>/win98-card/`). No vendor file is in this repository, and
 none may be added.

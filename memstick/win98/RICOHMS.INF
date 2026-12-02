@@ -41,7 +41,7 @@ HKR,,MiniPortDriver,,RICOHMS.MPD
 HKR,,DontLoadIfConflict,,"Y"
 
 [Strings]
-Provider="VAIO98 (unofficial)"
+Provider="WIN98PC (unofficial)"
 Ricoh="Ricoh"
 DiskName="Ricoh Memory Stick driver disk"
 R5C592.DeviceDesc="Ricoh R5C592 Memory Stick Reader"

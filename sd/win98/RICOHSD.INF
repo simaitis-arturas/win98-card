@@ -44,7 +44,7 @@ HKR,,DontLoadIfConflict,,"Y"
 ; BIOS assigns this function none
 
 [Strings]
-Provider="VAIO98 (unofficial)"
+Provider="WIN98PC (unofficial)"
 Ricoh="Ricoh"
 DiskName="Ricoh SD driver disk"
 R5C822.DeviceDesc="Ricoh R5C822 SD Card Reader"
